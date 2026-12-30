@@ -21,7 +21,7 @@ REPLACE = [
     ('return"Alpha Vantage: "+m.slice(0,160)', 'return(window.__tapeStatic?"":"Alpha Vantage: ")+m.slice(0,160)'),
     ('`AV calls today ${bud.n}/25 (this browser)`', '`Public site · data refreshed each weekday`'),
     ('${calls?calls+" AV call"+(calls>1?"s":""):"free"}', 'daily file'),
-    ('"Asking Claude isn\'t available in this view."', '"Ask needs the Claude version of Tape; this public site has no AI."'),
+    ('"Asking Claude isn\'t available in this view."', '"Ask needs the Claude version of Protostar; this public site has no AI."'),
     ('GSHEET="YOUR_GOOGLE_SHEET_ID"', 'GSHEET="quotes.csv"'),
     ("gStatus();loadG();", "gStatus();loadG();if(window.__tapeStatic){loadYields();loadMovers()}"),
     ("Index levels need a paid Alpha Vantage plan, so these are the last published closes.",

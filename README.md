@@ -1,6 +1,6 @@
-# Tape · US Markets
+# Protostar · Frontier Tech Pipeline
 
-A Bloomberg-style market terminal that runs as a single static page: US indices and equities, a Treasury curve, FX, a semiconductor/AI-hardware comps table, Taiwan's AI supply chain, a world cargo-flow map, and a tracker for five frontier-technology sectors. English and Traditional Chinese (繁中) UI.
+A terminal-style tracker that follows five frontier-technology sectors through five stages, from discovery to incumbency, in a single static page. Around it sit a semiconductor/AI-hardware comps table, Taiwan's AI supply chain and a world cargo-flow map, with US indices, equities, a Treasury curve and FX as supporting screens. Formerly called Tape; the repository name and site address are unchanged. English and Traditional Chinese (繁中) UI.
 
 The same page also runs inside Claude as an artifact with live connectors. This repository is the **public, static edition**: GitHub Actions refreshes the data once each weekday from free sources and redeploys GitHub Pages.
 
@@ -35,7 +35,7 @@ The same page also runs inside Claude as an artifact with live connectors. This 
    | Secret | Required | What it is |
    |---|---|---|
    | `ALPHAVANTAGE_API_KEY` | yes | Free key from alphavantage.co (25 calls a day) |
-   | `SEC_USER_AGENT` | yes for comps | App name and a contact email, e.g. `Tape markets site you@example.com`. SEC asks automated clients to identify themselves; the pipeline skips SEC if this is unset. |
+   | `SEC_USER_AGENT` | yes for comps | App name and a contact email, e.g. `Protostar site you@example.com`. SEC asks automated clients to identify themselves; the pipeline skips SEC if this is unset. |
    | `FRED_API_KEY` | optional | Free key from fred.stlouisfed.org for index levels |
 
 4. **Actions → Update data and deploy → Run workflow** (job: `daily`) for the first fill. Run it once with `shipping` too.
@@ -60,7 +60,7 @@ Each price row shows its own trading date, so a rotated ticker is never presente
 
 ```bash
 python -m unittest discover -s tests -t .     # offline tests with fake API responses
-export ALPHAVANTAGE_API_KEY=...  SEC_USER_AGENT="Tape you@example.com"
+export ALPHAVANTAGE_API_KEY=...  SEC_USER_AGENT="Protostar you@example.com"
 python -m pipeline.run daily                  # refresh data/
 python tools/build_site.py && python -m http.server -d _site 8000
 ```

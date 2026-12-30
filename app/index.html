@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Tape · US Markets</title>
+<title>Protostar · Frontier Tech Pipeline</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;700&family=Geist+Mono:wght@400;500;700&family=Noto+Sans+TC:wght@400;500;700&display=swap" rel="stylesheet">
 <script src="d3-array.min.js"></script>
@@ -39,6 +39,8 @@ nav{display:flex;gap:6px;overflow-x:auto;margin-top:8px;padding-bottom:2px}
 nav a{flex:none;text-decoration:none;color:var(--ink);border:1px solid var(--line);background:var(--panel);border-radius:4px;padding:8px 11px;font:500 13px "Geist Mono",monospace;min-height:36px}
 nav a kbd{color:var(--dim);font:inherit;margin-right:5px}
 nav a[aria-current=page]{border-color:var(--acc);color:var(--acc)}
+nav a.lo:not([aria-current=page]){color:var(--dim);border-color:transparent;background:none}
+nav i.div{flex:none;width:1px;margin:6px 6px;background:var(--line2)}
 main{padding:12px max(2vw,12px) 40px;display:grid;gap:12px;grid-template-columns:repeat(12,minmax(0,1fr));max-width:1600px;margin:0 auto}
 .p{background:linear-gradient(180deg,rgba(255,255,255,.035),rgba(255,255,255,0) 40%),var(--panel);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);border:1px solid var(--line);box-shadow:0 1px 0 rgba(255,255,255,.04) inset,0 10px 30px -12px rgba(0,0,0,.6);border-radius:12px;padding:12px 14px;grid-column:span 4}
 .p.w6{grid-column:span 6}.p.w8{grid-column:span 8}.p.w12{grid-column:1/-1}
@@ -183,10 +185,10 @@ tr.click:hover td{background:rgba(255,255,255,.035)}
 <body>
 <header>
   <div class="top">
-    <div class="brand">TAPE<b>›</b>US</div>
+    <div class="brand">PROTOSTAR<b>›</b></div>
     <form class="cmd" id="cmdform" autocomplete="off">
       <span>›</span>
-      <input id="cmd" aria-label="Command" placeholder="Type a function or ticker — TOP, NVDA, RATES, ECO, ASK…" spellcheck="false">
+      <input id="cmd" aria-label="Command" placeholder="Type a function or ticker — FRONT SMR, COMPS, TW, NVDA, ASK…" spellcheck="false">
       <button type="submit">GO</button>
     </form>
     <button id="langbtn" class="btn" type="button" style="min-height:36px;padding:6px 12px" aria-label="切換為繁體中文">繁中</button>
@@ -288,7 +290,7 @@ const getS=t=>{const a=L.s[t],h=HIST&&HIST.series&&HIST.series[t];if(!h||h.lengt
 const histN=t=>HIST&&HIST.series&&HIST.series[t]?HIST.series[t].length:0;
 
 
-const FN=[["TOP","F1","Overview"],["EQ","F2","Equities"],["RATES","F3","Rates & Fed"],["FX","F4","FX"],["CMDTY","F5","Commodities"],["ECO","F6","Calendar"],["NEWS","F7","News"],["ASK","F8","Ask"],["HELP","F9","Help"],["TW","F10","Taiwan chain"],["FRONT","F11","Frontier"],["MAP","F12","Cargo map"],["COMPS","","Comps"]];
+const FN=[["FRONT","F1","Frontier"],["COMPS","F2","Comps"],["TW","F3","Taiwan chain"],["MAP","F4","Cargo map"],["ASK","F5","Ask"],["TOP","F6","Markets"],["EQ","F7","Equities"],["RATES","F8","Rates & Fed"],["FX","F9","FX"],["CMDTY","F10","Commodities"],["ECO","F11","Calendar"],["NEWS","F12","News"],["HELP","","Help"]];
 const $=s=>document.querySelector(s), main=$("#main"), msg=$("#msg"), cmd=$("#cmd");
 const esc=s=>String(s==null?"":s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const num=v=>{const n=parseFloat(String(v).replace("%",""));return isFinite(n)?n:null};
@@ -427,9 +429,9 @@ const P={
   <textarea id="q" placeholder="e.g. Why did yields rise while stocks rallied?"></textarea>
   <div class="chips">${["Summarise the market in 3 bullets","What matters most in the coming calendar?","How did chips do vs the S&P 500?","Explain the 2s10s spread here"].map(c=>`<button type="button" data-q="${esc(c)}">${c}</button>`).join("")}</div>
   <p><button class="btn" id="askbtn" type="button">Ask</button> <span id="askst" class="note"></span></p><div class="ans" id="ans"></div></section>`,
- help:()=>`<section class="p w12" id="p-help"><h2><b>Functions</b><span>type then Enter · / focuses the command line · F1–F9 jump</span></h2>
+ help:()=>`<section class="p w12" id="p-help"><h2><b>Functions</b><span>type then Enter · / focuses the command line · F1–F12 jump</span></h2>
   <table class="stack"><thead><tr><th>Command</th><th style="text-align:left">Does</th></tr></thead><tbody>
-  ${[["TOP","Overview"],["AAPL (any US ticker)","Live quote and 100-day chart: 1–2 Alpha Vantage calls"],["EQ","Equities and watchlist"],["RATES / FED","Treasury curve and Fed policy"],["FX · CMDTY","Dollar, oil, metals, bitcoin (Friday briefing)"],["ECO","US economic calendar"],["TW · TW 2330 · 2382","Taiwan supply-chain monthly revenue, and one company"],["FRONT · FRONT SMR · FRONT BIO/PROG/ROBO/QC","Frontier pipeline map: five sectors, five stages, explainers with sources, live quotes for listed exposure"],["MAP","World cargo map: shipping lanes, chokepoint traffic vs a year ago, container freight rates, Taiwan exports, shipping stocks"],["COMPS","Valuation comps for the AI hardware chain (P/E, market cap, 52-week range, beta) and the Taiwan chain's P/E against its revenue growth"],["NEWS","Headlines"],["ASK question","Ask Claude about the data on screen"],["WL ADD TSLA · WL DEL TSLA","Edit your watchlist (kept in this browser)"]].map(r=>`<tr><td class="t">${r[0]}</td><td style="text-align:left;white-space:normal">${r[1]}</td></tr>`).join("")}
+  ${[["FRONT · FRONT SMR · FRONT BIO/PROG/ROBO/QC","Home page. Frontier pipeline map: five sectors, five stages, explainers with sources, live quotes for listed exposure"],["TOP","Markets: indices, watchlist, rates, movers and calendar on one page"],["AAPL (any US ticker)","Live quote and 100-day chart: 1–2 Alpha Vantage calls"],["EQ","Equities and watchlist"],["RATES / FED","Treasury curve and Fed policy"],["FX · CMDTY","Dollar, oil, metals, bitcoin (Friday briefing)"],["ECO","US economic calendar"],["TW · TW 2330 · 2382","Taiwan supply-chain monthly revenue, and one company"],["MAP","World cargo map: shipping lanes, chokepoint traffic vs a year ago, container freight rates, Taiwan exports, shipping stocks"],["COMPS","Valuation comps for the AI hardware chain (P/E, market cap, 52-week range, beta) and the Taiwan chain's P/E against its revenue growth"],["NEWS","Headlines"],["ASK question","Ask Claude about the data on screen"],["WL ADD TSLA · WL DEL TSLA","Edit your watchlist (kept in this browser)"]].map(r=>`<tr><td class="t">${r[0]}</td><td style="text-align:left;white-space:normal">${r[1]}</td></tr>`).join("")}
   </tbody></table><p class="note">Quotes, index levels, EUR/GBP/BTC and Taiwan share prices come free from <a href="${GSHEET_URL}" style="color:inherit">your Google Finance sheet</a> (up to 20 min delayed, refreshed every 2 min while this tab is open). To track a new ticker for free, add a row to that sheet and copy the formulas down. Alpha Vantage handles charts, yields, movers and news. Your free Alpha Vantage key allows 1 call a second and 25 a day. Repeat views reuse recent results without spending calls. Real-time bulk quotes, index levels and intraday data need a paid plan.</p></section>`,
  src:()=>`<section class="p w12" id="p-src"><details><summary>Sources and data notes</summary><p>Live figures come from Alpha Vantage through your connection, marked “live”. Everything marked “Fri 27 Nov briefing” was compiled from published market wraps for that close. A dash means no figure was available. Not investment advice.</p><ul>${D.src.map(s=>`<li><a href="${s[1]}">${esc(s[0])}</a></li>`).join("")}</ul></details></section>`
 };
@@ -750,25 +752,25 @@ const VIEWS={
  fx:()=>P.fx()+P.rates()+P.cmdty(), cmdty:()=>P.cmdty()+P.fx()+P.news(), eco:()=>P.eco()+P.fed()+P.news(),
  news:()=>P.news()+P.idx(), ask:()=>P.ask()+P.idx(), help:()=>P.help()+P.src(),
  tw:()=>P.twGroups()+P.twTable()};
-let cur={view:"top",sec:null};
+let cur={view:"front",sec:null};
 const tried={};
 function show(view,sec){
  cur={view,sec};
  const ae=document.activeElement,keepQ=$("#q")?$("#q").value:null,keepA=$("#ans")?$("#ans").textContent:null;
- main.innerHTML=sec?(sec.startsWith("TW:")?P.twDetail(sec.slice(3))+P.twGroups(1):secPage(sec)+P.frForUs(sec)+(P.twForUs(sec)||P.prox())+P.news()):(VIEWS[view]||VIEWS.top)();
+ main.innerHTML=sec?(sec.startsWith("TW:")?P.twDetail(sec.slice(3))+P.twGroups(1):secPage(sec)+P.frForUs(sec)+(P.twForUs(sec)||P.prox())+P.news()):(VIEWS[view]||VIEWS.front)();
  if(keepQ!=null&&$("#q")){$("#q").value=keepQ;$("#ans").textContent=keepA}
- document.querySelectorAll("nav a").forEach(a=>{if(!sec&&a.dataset.c.toLowerCase()===(VIEWS[view]?view:"top"))a.setAttribute("aria-current","page");else a.removeAttribute("aria-current")});
+ document.querySelectorAll("nav a").forEach(a=>{if(!sec&&a.dataset.c.toLowerCase()===(VIEWS[view]?view:"front"))a.setAttribute("aria-current","page");else a.removeAttribute("aria-current")});
  bind();drawAll();drawMap();{const t=document.querySelector(".frtabs"),c=t&&t.querySelector("[aria-current=true]");if(c&&(c.offsetLeft+c.offsetWidth>t.scrollLeft+t.clientWidth||c.offsetLeft<t.scrollLeft))t.scrollLeft=c.offsetLeft-8}setTimeout(()=>main.classList.add("ready"),400);
  if(sec&&!sec.startsWith("TW:")&&!tried[sec]&&(!L.q[sec]||Date.now()-L.q[sec].at>9e5||!getS(sec))){tried[sec]=1;loadSec(sec)}
 }
 let rr=0;function rerender(){if(rr)return;rr=requestAnimationFrame(()=>{rr=0;show(cur.view,cur.sec)})}
-function route(){const h=(location.hash||"#top").slice(1).toLowerCase();
+function route(){const h=(location.hash||"#front").slice(1).toLowerCase();
  if(h==="map")return show("map",null);
  if(h==="comps")return show("comps",null);
  if(h==="front"||h.startsWith("front-")){const id=h.slice(6);if(id)frUi.sec=id;saveFr();return show("front",null)}
  if(/^tw-\d{4}$/.test(h))return show(null,"TW:"+h.slice(3));
  if(h.startsWith("sec-")){const t=h.slice(4).toUpperCase();if(/^[A-Z0-9.\-]{1,10}$/.test(t))return show(null,t)}
- show(VIEWS[h]?h:"top",null)}
+ show(VIEWS[h]?h:"front",null)}
 function go(h){if(location.hash==="#"+h)route();else location.hash=h}
 function run(raw){
  const s=raw.trim().toUpperCase().replace(/<?GO>?$/,"").trim();if(!s)return;
@@ -851,17 +853,17 @@ async function ask(){
  st.textContent="Thinking…";out.textContent="";
  const live={quotes:L.q,yields:L.y,movers:L.movers,headlines:L.news&&L.news.items.map(n=>n.h),history:Object.fromEntries(Object.entries(L.s).map(([k,v])=>[k,v.rows.slice(-30).map(r=>[r.d,r.c])]))};
  const data=JSON.stringify({briefing_asof:D.asof,idx:D.idx,eq:D.eq,rates:D.rates,fx:D.fx,cmdty:D.cmdty,eco:D.eco,fed:D.fed,news:D.news,live_from_alpha_vantage:live,frontier_pipeline:FR&&Object.fromEntries(FR.sectors.map(s=>{const r=frRec(frMonth(),s.id);return[s.name,r&&{stage:r.stage,signal:r.signal,thesis:r.thesis,items:r.items.filter(i=>i.kind!=="person").map(i=>({t:i.title,date:i.date,changed:i.changed,why:i.why,caveat:i.caveat}))}]})),taiwan_monthly_revenue_ntd_thousand:TW&&{latest:TW.latest,groups:TW.groups,companies:TW.companies.map(c=>({code:c.code,name:c.en,group:c.group,us:c.us,series:c.series,ytd:c.ytd}))}});
- try{const r=await sample(`You are the help desk of a US market terminal. Today is ${new Date().toDateString()}. Answer using ONLY the data below: a briefing of the ${D.asof} close plus any live Alpha Vantage data (quotes carry their trading day; "at" is a ms timestamp). Prefer live data when both exist and say which you used. If the data doesn't cover something, say so. Be concise and concrete${LANG==="zh"?" and answer in Traditional Chinese as used in Taiwan":""}, plain text, no markdown headers. No personal investment advice.\n\nDATA:\n${data}\n\nQUESTION: ${q}`,{modelTier:"quick",onText:({text})=>{out.textContent=text}});
+ try{const r=await sample(`You are the help desk of Protostar, a frontier-technology and US market terminal. Today is ${new Date().toDateString()}. Answer using ONLY the data below: a briefing of the ${D.asof} close plus any live Alpha Vantage data (quotes carry their trading day; "at" is a ms timestamp). Prefer live data when both exist and say which you used. If the data doesn't cover something, say so. Be concise and concrete${LANG==="zh"?" and answer in Traditional Chinese as used in Taiwan":""}, plain text, no markdown headers. No personal investment advice.\n\nDATA:\n${data}\n\nQUESTION: ${q}`,{modelTier:"quick",onText:({text})=>{out.textContent=text}});
   out.textContent=r.text;st.textContent=""}
  catch(e){st.textContent=e&&e.code==="rate_limited"?"Too many questions. Try again in a minute.":e&&e.code==="not_granted"?"Permission to ask Claude was not granted.":"Couldn't get an answer."}
 }
 /* ---------- language: English / 繁體中文 (UI translation layer) ---------- */
 let LANG=store.get("tape-lang","en");
 const ZH={
-"Overview":"總覽","Equities":"股票","Rates & Fed":"利率與聯準會","Commodities":"原物料","Calendar":"行事曆","News":"新聞","Ask":"提問","Help":"說明","Taiwan chain":"台灣供應鏈","Frontier":"前沿科技",
+"Markets":"市場","Overview":"總覽","Equities":"股票","Rates & Fed":"利率與聯準會","Commodities":"原物料","Calendar":"行事曆","News":"新聞","Ask":"提問","Help":"說明","Taiwan chain":"台灣供應鏈","Frontier":"前沿科技",
 "Press":"按","to type.":"開始輸入。","lists every function.":"可列出所有功能。",
 "US equity indices":"美股指數","Index funds":"指數基金","Watchlist":"自選清單","Top movers":"漲跌幅排行","Top movers, US market":"美股漲跌幅排行","Treasury curve":"美債殖利率曲線","Federal Reserve":"聯準會","Currencies":"外匯","Commodities & crypto":"原物料與加密貨幣","US economic calendar":"美國經濟行事曆","Market wrap":"市場回顧","Headlines":"頭條新聞","Ask about what's on screen":"詢問畫面上的資料","Functions":"功能列表","Sources and data notes":"資料來源與說明","Taiwan supply chain":"台灣供應鏈","Monthly revenue by company":"各公司月營收","Taiwan suppliers & peers":"台灣供應商與同業","Frontier pipeline":"前沿科技管線","Snapshot":"概況","Digest check":"摘要查核","Frontier exposure":"前沿科技曝險","Path over time":"歷史路徑","Listed exposure":"上市標的","My notes (this browser)":"我的筆記（僅存於此瀏覽器）","Gainers":"漲幅","Losers":"跌幅","Most active":"成交最活躍",
-"times ET":"美東時間","uses only the data loaded here":"僅使用此處已載入的資料","vs a year ago":"與去年同期比較","NT$ bn · click a row for detail":"新台幣十億元 · 點選查看詳情","where the Gemini digest was wrong or unconfirmed":"Gemini 摘要有誤或無法證實之處","target range":"目標區間","open any ticker with the command line":"在指令列輸入任一代號","Fri 27 Nov close · day · week · YTD":"11/27（五）收盤 · 日 · 週 · 年初至今","type then Enter · / focuses the command line · F1–F9 jump":"輸入後按 Enter · 按 / 聚焦指令列 · F1–F11 切換",
+"times ET":"美東時間","uses only the data loaded here":"僅使用此處已載入的資料","vs a year ago":"與去年同期比較","NT$ bn · click a row for detail":"新台幣十億元 · 點選查看詳情","where the Gemini digest was wrong or unconfirmed":"Gemini 摘要有誤或無法證實之處","target range":"目標區間","open any ticker with the command line":"在指令列輸入任一代號","Fri 27 Nov close · day · week · YTD":"11/27（五）收盤 · 日 · 週 · 年初至今","type then Enter · / focuses the command line · F1–F12 jump":"輸入後按 Enter · 按 / 聚焦指令列 · F1–F12 切換",
 "Index":"指數","Last":"最新","Chg":"漲跌","Day":"日漲跌","Week":"週漲跌","YTD":"年初至今","Ticker":"代號","As of":"時間","Company":"公司","Revenue":"營收","m/m":"月增","y/y":"年增","YTD y/y":"累計年增","Share (TWD)":"股價（新台幣）","US exposure":"美國關聯","Command":"指令","Does":"功能","Open":"開盤","High":"最高","Low":"最低","Prev close":"前收","Volume":"成交量","Trading day":"交易日","100-day high":"100 日高點","100-day low":"100 日低點","Off high":"距高點","20-day return":"20 日報酬","20-day avg":"20 日均線","50-day avg":"50 日均線","Month":"月份","vs prior month":"較上月","Year to date y/y":"累計年增","US-listed ADR":"美國 ADR",
 "Refresh":"更新","Refresh all":"全部更新","Refresh quotes":"更新報價","Refresh yields":"更新殖利率","Refresh quote":"更新報價","Load whole-market movers":"載入全市場漲跌幅","Load live headlines":"載入即時新聞","Add to watchlist":"加入自選","Remove from watchlist":"移出自選","Expand all":"全部展開","Collapse":"收合","Loading…":"載入中…","Thinking…":"思考中…","free":"免費","GO":"執行",
 "Fed funds target":"聯邦基金利率目標","2-year Treasury":"2 年期公債","10-year Treasury":"10 年期公債","30-year Treasury":"30 年期公債","10Y minus 2Y":"10 年減 2 年","held 28 Oct":"10/28 維持不變",
@@ -945,7 +947,7 @@ function trTree(root){if(LANG!=="zh"||!root)return;const w=document.createTreeWa
  root.querySelectorAll&&root.querySelectorAll("[placeholder]").forEach(e=>{const v=e.getAttribute("placeholder"),t=v&&ZH[v];if(t){e.__enph=v;e.setAttribute("placeholder",t)}})}
 const trObs=new MutationObserver(ms=>{if(LANG!=="zh")return;for(const m of ms){if(m.type==="characterData")trNode(m.target);else m.addedNodes.forEach(a=>a.nodeType===3?trNode(a):trTree(a))}});
 trObs.observe(document.body,{subtree:true,childList:true,characterData:true});
-ZH["Type a function or ticker — TOP, NVDA, RATES, ECO, ASK…"]="輸入功能或代號 — TOP、NVDA、RATES、ECO、ASK…";
+ZH["Type a function or ticker — FRONT SMR, COMPS, TW, NVDA, ASK…"]="輸入功能或代號 — FRONT SMR、COMPS、TW、NVDA、ASK…";
 ZH["e.g. Why did yields rise while stocks rallied?"]="例如：為何股市上漲時殖利率也上升？";
 function setLang(l){LANG=l;store.set("tape-lang",l);document.documentElement.lang=l==="zh"?"zh-Hant-TW":"en";
  const b=$("#langbtn");if(b){b.textContent=l==="zh"?"EN":"繁中";b.setAttribute("aria-label",l==="zh"?"Switch to English":"切換為繁體中文")}
@@ -955,7 +957,7 @@ function setLang(l){LANG=l;store.set("tape-lang",l);document.documentElement.lan
  rerender()}
 const addTwNames=()=>{if(TW)TW.companies.forEach(c=>{ZH[c.en]=c.zh})};
 
-$("#nav").innerHTML=FN.map(([c,k,l])=>`<a href="#${c.toLowerCase()}" data-c="${c}"><kbd>${k}</kbd>${c} <span class="sub" style="display:inline">${l}</span></a>`).join("");
+$("#nav").innerHTML=FN.map(([c,k,l],i)=>`${i===5?'<i class="div" aria-hidden="true"></i>':""}<a href="#${c.toLowerCase()}" data-c="${c}"${i>4?' class="lo"':""}><kbd>${k}</kbd>${c} <span class="sub" style="display:inline">${l}</span></a>`).join("");
 $("#cmdform").addEventListener("submit",e=>{e.preventDefault();run(cmd.value);cmd.value=""});
 document.addEventListener("keydown",e=>{
  if(e.key==="/"&&document.activeElement!==cmd&&document.activeElement.tagName!=="TEXTAREA"){e.preventDefault();cmd.focus()}

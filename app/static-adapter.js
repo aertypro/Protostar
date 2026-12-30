@@ -1,5 +1,5 @@
 /* Static-site adapter.
- * Inside Claude, Tape reads live data through connectors (window.claude.use("mcp")).
+ * Inside Claude, Protostar reads live data through connectors (window.claude.use("mcp")).
  * On GitHub Pages there are no connectors, so this file answers the same calls from the
  * JSON/CSV files that the GitHub Actions pipeline writes once each weekday.
  * It is only loaded by the static build (tools/build_site.py); the Claude artifact never loads it.
@@ -32,7 +32,7 @@
     return storedAt().then(function (at) { return { payload: payload, cache: { storedAt: at } }; });
   }
   var notHere = function (what) {
-    return Promise.reject({ code: "av", message: what + " needs the Claude version of Tape; this public site updates once a day." });
+    return Promise.reject({ code: "av", message: what + " needs the Claude version of Protostar; this public site updates once a day." });
   };
 
   S.listTools = function () {
