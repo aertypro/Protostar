@@ -1,6 +1,6 @@
 # Protostar · Frontier Tech Pipeline
 
-A terminal-style tracker that follows five frontier-technology sectors through five stages, from discovery to incumbency, in a single static page. Around it sit a semiconductor/AI-hardware comps table, Taiwan's AI supply chain and a world cargo-flow map, with US indices, equities, a Treasury curve and FX as supporting screens. Formerly called Tape; the repository name and site address are unchanged. English and Traditional Chinese (繁中) UI.
+A terminal-style tracker that follows five frontier-technology sectors through five stages, from discovery to incumbency, in a single static page. Around it sit a semiconductor/AI-hardware comps table, Taiwan's AI supply chain and a world cargo-flow map, with US indices, equities, a Treasury curve and FX as supporting screens. Formerly called Tape. English and Traditional Chinese (繁中) UI.
 
 The same page also runs inside Claude as an artifact with live connectors. This repository is the **public, static edition**: GitHub Actions refreshes the data once each weekday from free sources and redeploys GitHub Pages.
 
