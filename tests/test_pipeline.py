@@ -133,7 +133,7 @@ class DailyRun(unittest.TestCase):
             if "TIME_SERIES_DAILY" in url:
                 return {"Time Series (Daily)": {f"2026-11-{d:02d}": {"4. close": str(100 + d), "2. high": "0", "3. low": "0"} for d in range(3, 31)}}
             if "EARNINGS_ESTIMATES" in url:
-                return {"estimates": [{"date": "2027-12-31", "horizon": "next fiscal year", "eps_estimate_average": "6"}]}
+                return {"estimates": [{"date": f"{date.today().year + 1}-12-31", "horizon": "next fiscal year", "eps_estimate_average": "6"}]}
             if "TOP_GAINERS" in url:
                 return {"top_gainers": [], "top_losers": [], "most_actively_traded": [], "last_updated": "x"}
         if "company_tickers" in url:
@@ -191,7 +191,7 @@ class Shipping(unittest.TestCase):
         def fake_pw(start, stop):
             recs, d = [], datetime.strptime(start, "%Y-%m-%d").date()
             last = datetime.strptime(stop, "%Y-%m-%d").date()
-            ly = d.year < end.year
+            ly = (end - d).days > 180  # not a calendar-year check: in January this year's window starts in December
             while d < last:
                 for n in (1, 2, 3, 4, 5, 6, 7, 8, 9, 11, 12, 14):
                     tot = 40 if ly else (10 if n == 6 else 40)
